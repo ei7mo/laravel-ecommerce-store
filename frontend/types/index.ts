@@ -15,3 +15,10 @@ export type Paginated<T> = {
   data: T[];
   meta: { current_page: number; last_page: number; total: number };
 };
+
+export type User = {
+  id: number;
+  name: string;
+  email: string;
+  role: "customer" | "admin";
+};
