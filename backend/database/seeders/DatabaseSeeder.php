@@ -28,6 +28,9 @@ class DatabaseSeeder extends Seeder
 
         $categories->each(function ($category) {
         Product::factory(6)->create(['category_id' => $category->id]);
+
+        User::factory()->create(['name' => 'Admin', 'email' => 'admin@demo.com', 'role' => 'admin']);
+        User::factory()->create(['name' => 'Demo User', 'email' => 'user@demo.com']);
     });
     }
 }

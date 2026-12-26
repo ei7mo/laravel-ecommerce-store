@@ -22,11 +22,21 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
+    protected $attributes = [
+        'role' => 'customer',
+    ];
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 }
